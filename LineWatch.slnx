@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="src/LineWatch.App/LineWatch.App.vbproj" />
+  <Project Path="src/LineWatch.Core/LineWatch.Core.vbproj" />
+  <Project Path="src/LineWatch.Data/LineWatch.Data.vbproj" />
+  <Project Path="src/LineWatch.Web/LineWatch.Web.vbproj" />
+  <Project Path="tests/LineWatch.Tests/LineWatch.Tests.vbproj" />
+</Solution>

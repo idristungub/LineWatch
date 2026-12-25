@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition">
+  <DataSources>
+    <DataSource Name="LineWatch">
+      <ConnectionProperties><DataProvider>System.Data.DataSet</DataProvider><ConnectString>/* Local */</ConnectString></ConnectionProperties>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="Downtime">
+      <Query><DataSourceName>LineWatch</DataSourceName><CommandText>/* Local */</CommandText></Query>
+      <Fields>
+        <Field Name="MachineCode"><DataField>MachineCode</DataField></Field>
+        <Field Name="MachineName"><DataField>MachineName</DataField></Field>
+        <Field Name="FaultCount"><DataField>FaultCount</DataField></Field>
+        <Field Name="DowntimeMinutes"><DataField>DowntimeMinutes</DataField></Field>
+        <Field Name="AverageRepairMinutes"><DataField>AverageRepairMinutes</DataField></Field>
+        <Field Name="AvailabilityPercent"><DataField>AvailabilityPercent</DataField></Field>
+      </Fields>
+    </DataSet>
+  </DataSets>
+  <Body>
+    <Height>3.2cm</Height>
+    <ReportItems>
+      <Textbox Name="TitleText"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Parameters!Title.Value</Value><Style><FontFamily>Segoe UI</FontFamily><FontSize>18pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs><Top>0cm</Top><Left>0cm</Left><Height>1cm</Height><Width>17cm</Width><Style><PaddingLeft>4pt</PaddingLeft><PaddingRight>4pt</PaddingRight><PaddingTop>3pt</PaddingTop><PaddingBottom>3pt</PaddingBottom></Style></Textbox>
+      <Textbox Name="PeriodText"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Parameters!Period.Value</Value><Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><FontWeight>Normal</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs><Top>1cm</Top><Left>0cm</Left><Height>0.7cm</Height><Width>17cm</Width><Style><PaddingLeft>4pt</PaddingLeft><PaddingRight>4pt</PaddingRight><PaddingTop>3pt</PaddingTop><PaddingBottom>3pt</PaddingBottom></Style></Textbox>
+      <Tablix Name="DowntimeTable">
+        <TablixBody><TablixColumns>
+          <TablixColumn><Width>2.4cm</Width></TablixColumn>
+          <TablixColumn><Width>4.6cm</Width></TablixColumn>
+          <TablixColumn><Width>2cm</Width></TablixColumn>
+          <TablixColumn><Width>2.6cm</Width></TablixColumn>
+          <TablixColumn><Width>2.7cm</Width></TablixColumn>
+          <TablixColumn><Width>2.7cm</Width></TablixColumn>
+        </TablixColumns><TablixRows>
+          <TablixRow><Height>0.7cm</Height><TablixCells>
+            <TablixCell><CellContents><Textbox Name="HeadMachine"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Parameters!HeadMachine.Value</Value><Style><FontFamily>Segoe UI</FontFamily><FontSize>9pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs><Style><BottomBorder><Color>#C5CDD5</Color><Style>Solid</Style><Width>0.5pt</Width></BottomBorder><BackgroundColor>#E8EDF2</BackgroundColor><PaddingLeft>4pt</PaddingLeft><PaddingRight>4pt</PaddingRight><PaddingTop>3pt</PaddingTop><PaddingBottom>3pt</PaddingBottom></Style></Textbox></CellContents></TablixCell>
+            <TablixCell><CellContents><Textbox Name="HeadName"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Parameters!HeadName.Value</Value><Style><FontFamily>Segoe UI</FontFamily><FontSize>9pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs><Style><BottomBorder><Color>#C5CDD5</Color><Style>Solid</Style><Width>0.5pt</Width></BottomBorder><BackgroundColor>#E8EDF2</BackgroundColor><PaddingLeft>4pt</PaddingLeft><PaddingRight>4pt</PaddingRight><PaddingTop>3pt</PaddingTop><PaddingBottom>3pt</PaddingBottom></Style></Textbox></CellContents></TablixCell>
+            <TablixCell><CellContents><Textbox Name="HeadFaults"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Parameters!HeadFaults.Value</Value><Style><FontFamily>Segoe UI</FontFamily><FontSize>9pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BottomBorder><Color>#C5CDD5</Color><Style>Solid</Style><Width>0.5pt</Width></BottomBorder><BackgroundColor>#E8EDF2</BackgroundColor><PaddingLeft>4pt</PaddingLeft><PaddingRight>4pt</PaddingRight><PaddingTop>3pt</PaddingTop><PaddingBottom>3pt</PaddingBottom></Style></Textbox></CellContents></TablixCell>
+            <TablixCell><CellContents><Textbox Name="HeadDowntime"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Parameters!HeadDowntime.Value</Value><Style><FontFamily>Segoe UI</FontFamily><FontSize>9pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BottomBorder><Color>#C5CDD5</Color><Style>Solid</Style><Width>0.5pt</Width></BottomBorder><BackgroundColor>#E8EDF2</BackgroundColor><PaddingLeft>4pt</PaddingLeft><PaddingRight>4pt</PaddingRight><PaddingTop>3pt</PaddingTop><PaddingBottom>3pt</PaddingBottom></Style></Textbox></CellContents></TablixCell>
+            <TablixCell><CellContents><Textbox Name="HeadRepair"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Parameters!HeadRepair.Value</Value><Style><FontFamily>Segoe UI</FontFamily><FontSize>9pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BottomBorder><Color>#C5CDD5</Color><Style>Solid</Style><Width>0.5pt</Width></BottomBorder><BackgroundColor>#E8EDF2</BackgroundColor><PaddingLeft>4pt</PaddingLeft><PaddingRight>4pt</PaddingRight><PaddingTop>3pt</PaddingTop><PaddingBottom>3pt</PaddingBottom></Style></Textbox></CellContents></TablixCell>
+            <TablixCell><CellContents><Textbox Name="HeadAvailability"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Parameters!HeadAvailability.Value</Value><Style><FontFamily>Segoe UI</FontFamily><FontSize>9pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BottomBorder><Color>#C5CDD5</Color><Style>Solid</Style><Width>0.5pt</Width></BottomBorder><BackgroundColor>#E8EDF2</BackgroundColor><PaddingLeft>4pt</PaddingLeft><PaddingRight>4pt</PaddingRight><PaddingTop>3pt</PaddingTop><PaddingBottom>3pt</PaddingBottom></Style></Textbox></CellContents></TablixCell>
+          </TablixCells></TablixRow><TablixRow><Height>0.7cm</Height><TablixCells>
+            <TablixCell><CellContents><Textbox Name="CellMachineCode"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!MachineCode.Value</Value><Style><FontFamily>Segoe UI</FontFamily><FontSize>9pt</FontSize><FontWeight>Normal</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs><Style><BottomBorder><Color>#C5CDD5</Color><Style>Solid</Style><Width>0.5pt</Width></BottomBorder><PaddingLeft>4pt</PaddingLeft><PaddingRight>4pt</PaddingRight><PaddingTop>3pt</PaddingTop><PaddingBottom>3pt</PaddingBottom></Style></Textbox></CellContents></TablixCell>
+            <TablixCell><CellContents><Textbox Name="CellMachineName"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!MachineName.Value</Value><Style><FontFamily>Segoe UI</FontFamily><FontSize>9pt</FontSize><FontWeight>Normal</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs><Style><BottomBorder><Color>#C5CDD5</Color><Style>Solid</Style><Width>0.5pt</Width></BottomBorder><PaddingLeft>4pt</PaddingLeft><PaddingRight>4pt</PaddingRight><PaddingTop>3pt</PaddingTop><PaddingBottom>3pt</PaddingBottom></Style></Textbox></CellContents></TablixCell>
+            <TablixCell><CellContents><Textbox Name="CellFaultCount"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!FaultCount.Value</Value><Style><FontFamily>Segoe UI</FontFamily><FontSize>9pt</FontSize><FontWeight>Normal</FontWeight><Format>0</Format></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BottomBorder><Color>#C5CDD5</Color><Style>Solid</Style><Width>0.5pt</Width></BottomBorder><PaddingLeft>4pt</PaddingLeft><PaddingRight>4pt</PaddingRight><PaddingTop>3pt</PaddingTop><PaddingBottom>3pt</PaddingBottom></Style></Textbox></CellContents></TablixCell>
+            <TablixCell><CellContents><Textbox Name="CellDowntimeMinutes"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!DowntimeMinutes.Value</Value><Style><FontFamily>Segoe UI</FontFamily><FontSize>9pt</FontSize><FontWeight>Normal</FontWeight><Format>0.0</Format></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BottomBorder><Color>#C5CDD5</Color><Style>Solid</Style><Width>0.5pt</Width></BottomBorder><PaddingLeft>4pt</PaddingLeft><PaddingRight>4pt</PaddingRight><PaddingTop>3pt</PaddingTop><PaddingBottom>3pt</PaddingBottom></Style></Textbox></CellContents></TablixCell>
+            <TablixCell><CellContents><Textbox Name="CellAverageRepairMinutes"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!AverageRepairMinutes.Value</Value><Style><FontFamily>Segoe UI</FontFamily><FontSize>9pt</FontSize><FontWeight>Normal</FontWeight><Format>0.0</Format></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BottomBorder><Color>#C5CDD5</Color><Style>Solid</Style><Width>0.5pt</Width></BottomBorder><PaddingLeft>4pt</PaddingLeft><PaddingRight>4pt</PaddingRight><PaddingTop>3pt</PaddingTop><PaddingBottom>3pt</PaddingBottom></Style></Textbox></CellContents></TablixCell>
+            <TablixCell><CellContents><Textbox Name="CellAvailabilityPercent"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!AvailabilityPercent.Value</Value><Style><FontFamily>Segoe UI</FontFamily><FontSize>9pt</FontSize><FontWeight>Normal</FontWeight><Format>0.0</Format></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Style><BottomBorder><Color>#C5CDD5</Color><Style>Solid</Style><Width>0.5pt</Width></BottomBorder><PaddingLeft>4pt</PaddingLeft><PaddingRight>4pt</PaddingRight><PaddingTop>3pt</PaddingTop><PaddingBottom>3pt</PaddingBottom></Style></Textbox></CellContents></TablixCell>
+          </TablixCells></TablixRow></TablixRows></TablixBody>
+        <TablixColumnHierarchy><TablixMembers><TablixMember /><TablixMember /><TablixMember /><TablixMember /><TablixMember /><TablixMember /></TablixMembers></TablixColumnHierarchy>
+        <TablixRowHierarchy><TablixMembers><TablixMember><KeepWithGroup>After</KeepWithGroup><RepeatOnNewPage>true</RepeatOnNewPage></TablixMember><TablixMember><Group Name="Details" /></TablixMember></TablixMembers></TablixRowHierarchy>
+        <DataSetName>Downtime</DataSetName>
+        <Top>1.8cm</Top><Left>0cm</Left><Height>1.4cm</Height><Width>17cm</Width>
+      </Tablix>
+    </ReportItems>
+  </Body>
+  <Language>=Parameters!Culture.Value</Language>
+  <ReportParameters>
+    <ReportParameter Name="Culture"><DataType>String</DataType><Prompt>Culture</Prompt></ReportParameter>
+    <ReportParameter Name="Title"><DataType>String</DataType><Prompt>Title</Prompt></ReportParameter>
+    <ReportParameter Name="Period"><DataType>String</DataType><Prompt>Period</Prompt></ReportParameter>
+    <ReportParameter Name="HeadMachine"><DataType>String</DataType><Prompt>HeadMachine</Prompt></ReportParameter>
+    <ReportParameter Name="HeadName"><DataType>String</DataType><Prompt>HeadName</Prompt></ReportParameter>
+    <ReportParameter Name="HeadFaults"><DataType>String</DataType><Prompt>HeadFaults</Prompt></ReportParameter>
+    <ReportParameter Name="HeadDowntime"><DataType>String</DataType><Prompt>HeadDowntime</Prompt></ReportParameter>
+    <ReportParameter Name="HeadRepair"><DataType>String</DataType><Prompt>HeadRepair</Prompt></ReportParameter>
+    <ReportParameter Name="HeadAvailability"><DataType>String</DataType><Prompt>HeadAvailability</Prompt></ReportParameter>
+  </ReportParameters>
+  <Width>17cm</Width>
+  <Page>
+    <PageHeight>29.7cm</PageHeight><PageWidth>21cm</PageWidth>
+    <LeftMargin>2cm</LeftMargin><RightMargin>2cm</RightMargin><TopMargin>2cm</TopMargin><BottomMargin>2cm</BottomMargin>
+  </Page>
+</Report>

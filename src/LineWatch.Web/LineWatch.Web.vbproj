@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>LineWatch.Web</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\LineWatch.Data\LineWatch.Data.vbproj" />
+    <None Include="..\linewatch.json" Link="linewatch.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

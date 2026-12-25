@@ -1,0 +1,3 @@
+{
+  "ConnectionString": "Server=(localdb)\\MSSQLLocalDB;Database=LineWatch;Integrated Security=true;Encrypt=false"
+}

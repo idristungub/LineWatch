@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LineWatch status</title>
+  <style>
+    body { font-family: "Segoe UI", system-ui, sans-serif; margin: 0 auto; max-width: 520px; padding: 20px 16px; background: #f4f6f8; color: #1c252d; }
+    h1 { font-size: 1.5rem; margin: 0 0 4px; }
+    #message { color: #5a6772; margin: 0 0 16px; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    li { background: #fff; border: 1px solid #c5cdd5; border-left: 6px solid #8a97a3; border-radius: 4px; padding: 12px 14px; margin-bottom: 10px; }
+    li.Running { border-left-color: #2e7d32; }
+    li.Faulted { border-left-color: #b3261e; }
+    .row { display: flex; justify-content: space-between; gap: 12px; font-weight: 600; }
+    .detail { color: #5a6772; font-size: .9rem; margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <h1>LineWatch</h1>
+  <p id="message" role="status">Loading</p>
+  <ul id="machines"></ul>
+  <script>
+    const list = document.getElementById('machines');
+    const message = document.getElementById('message');
+
+    function element(tag, className, text) {
+      const node = document.createElement(tag);
+      node.className = className;
+      node.textContent = text;
+      return node;
+    }
+
+    async function refresh() {
+      try {
+        const response = await fetch('/api/status', { cache: 'no-store' });
+        if (!response.ok) throw new Error(response.status);
+        const machines = await response.json();
+        list.replaceChildren(...machines.map(m => {
+          const row = element('div', 'row', '');
+          row.append(element('span', '', m.name), element('span', '', m.state));
+          const since = new Date(m.changedAtUtc).toLocaleString();
+          const item = element('li', m.state, '');
+          item.append(row, element('div', 'detail', `${m.code} since ${since}`));
+          if (m.fault) item.append(element('div', 'detail', m.fault));
+          return item;
+        }));
+        message.textContent = `Updated ${new Date().toLocaleTimeString()}`;
+      } catch {
+        message.textContent = 'Cannot reach the server. The information below may be out of date.';
+      }
+    }
+
+    refresh();
+    setInterval(refresh, 3000);
+  </script>
+</body>
+</html>
