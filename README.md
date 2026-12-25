@@ -34,7 +34,7 @@ You need Windows, the [.NET 10 SDK](https://dotnet.microsoft.com/download) and S
 dotnet run --project src/LineWatch.App
 ```
 
-The database is created the first time the program starts. Press **Start line** and wait: the simulator produces a fault every few seconds on average.
+The database is created the first time the program starts. Press **Start line** and wait: the simulator produces a fault after about 9 seconds on average.
 
 To open the phone page, start the app once first, then run:
 

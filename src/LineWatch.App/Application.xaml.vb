@@ -4,7 +4,7 @@ Imports LineWatch.Data
 ''' <summary>Starts the program and connects the parts together.</summary>
 Class Application
     ''' <summary>Chance of a simulated fault, per machine, per second.</summary>
-    Private Const SimulatedFaultChance As Double = 0.02
+    Private Const SimulatedFaultChance As Double = 0.03
 
     Private _viewModel As MainViewModel
 
